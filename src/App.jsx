@@ -10,14 +10,16 @@ const App = () => {
   }
 
   const handleDecrease = () => {
-    setCounter({ count: counter.count - 1, history: [...counter.history, "D"] });
+    setCounter({
+      count: counter.count - 1, history: [...counter.history, "D"]
+    });
   }
 
 
   return (
     <div>
-      <h1>Count: {counter.count}</h1>
-      <h2>History: {counter.history.join(" ")} </h2>
+      <h1>Count: {counter.count} </h1>
+      <h2>History: {(counter.history.join(" "))} </h2>
       <button onClick={handleIncrease}>Increase</button> &nbsp;
       <button onClick={handleDecrease}>Decrease</button>
     </div>
@@ -25,4 +27,3 @@ const App = () => {
 }
 
 export default App
-
