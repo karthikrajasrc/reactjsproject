@@ -8,9 +8,8 @@ const App = () => {
 const [todos, setTodos] = useState([]);
 
   useEffect(() => {
-    fetch("https://698e04a6aded595c2530d737.mockapi.io/todoapp")
-      .then((response) => { return response.json() })
-      .then(response => setTodos(response));
+    axios.get("https://698e04a6aded595c2530d737.mockapi.io/todoapp")
+      .then(response => setTodos(response.data));
   }, []);
 
 
@@ -19,7 +18,7 @@ const [todos, setTodos] = useState([]);
       <h1>Todos:</h1>
       <ul>
         {
-          todos.map(todo => <li key={todo.id}>{todo.description}</li>)
+          todos.map(todo => <li key={todo.id}>{todo.name}</li>)
         }
       </ul>
     </>
